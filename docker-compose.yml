@@ -1,0 +1,12 @@
+services:
+  # 「app」という名前のPython環境（コンテナ）を作ります
+  app:
+    # Python 3.11 が最初から入っている軽量なイメージ（テンプレート）を使用
+    image: python:3.11-slim
+    # コンテナが勝手に終了しないようにする設定
+    tty: true
+    # 自分のMacのフォルダ（左のピリオド）と、コンテナの中のフォルダ（右のパス）を連動させる
+    volumes:
+      - .:/workspace
+    # コンテナ内での作業場所を指定
+    working_dir: /workspace
